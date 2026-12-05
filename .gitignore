@@ -1,0 +1,12 @@
+node_modules/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+uploads/
+uploads_private/
+*.log
+logs/
+.DS_Store
+Thumbs.db

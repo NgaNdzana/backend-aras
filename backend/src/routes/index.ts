@@ -1,0 +1,48 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes';
+import utilisateursRoutes from './utilisateurs.routes';
+import membresRoutes from './membres.routes';
+import sympathisantsRoutes from './sympathisants.routes';
+import cellulesRoutes from './cellules.routes';
+import activitesRoutes from './activites.routes';
+import projetsRoutes from './projets.routes';
+import participationsRoutes from './participations.routes';
+import financesRoutes from './finances.routes';
+import budgetsRoutes from './budgets.routes';
+import bibliothequesRoutes from './bibliotheques.routes';
+import documentsRoutes from './documents.routes';
+import empruntsRoutes from './emprunts.routes';
+import patrimoineRoutes from './patrimoine.routes';
+import fichiersRoutes from './fichiers.routes';
+import statistiquesRoutes from './statistiques.routes';
+import administrationRoutes from './administration.routes';
+import candidaturesRoutes from './candidatures.routes';
+import adhesionRoutes from './adhesion.routes';
+import adminCandidaturesRoutes from './admin-candidatures.routes';
+import contactRoutes from './contact.routes';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/utilisateurs', utilisateursRoutes);
+router.use('/membres', membresRoutes);
+router.use('/sympathisants', sympathisantsRoutes);
+router.use('/cellules', cellulesRoutes);
+router.use('/activites', activitesRoutes);
+router.use('/projets', projetsRoutes);
+router.use('/participations', participationsRoutes);
+router.use('/finances', financesRoutes);
+router.use('/budgets', budgetsRoutes);
+router.use('/bibliotheques', bibliothequesRoutes);
+router.use('/documents', documentsRoutes);
+router.use('/emprunts', empruntsRoutes);
+router.use('/patrimoine', patrimoineRoutes);
+router.use('/fichiers', fichiersRoutes);
+router.use('/statistiques', statistiquesRoutes);
+router.use('/administration', administrationRoutes);
+router.use('/candidatures', candidaturesRoutes);
+router.use('/adhesion', adhesionRoutes);
+router.use('/admin', adminCandidaturesRoutes);
+router.use('/contact', contactRoutes);
+
+export default router;

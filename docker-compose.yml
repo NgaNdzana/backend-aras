@@ -1,0 +1,57 @@
+# docker-compose.yml - Environnement de developpement ARAS
+# Lance MySQL 8 + phpMyAdmin. Le schema (database.sql) et les migrations
+# sont importes automatiquement au PREMIER demarrage uniquement.
+#
+#   docker compose up -d          -> demarrer
+#   docker compose down           -> arreter
+#   docker compose down -v        -> arreter + reinitialiser les donnees
+#
+# phpMyAdmin : http://localhost:8080 (user: root / aras_root_dev)
+#
+# .env du backend en dev :
+#   DB_HOST=localhost
+#   DB_PORT=3306
+#   DB_NAME=u518593226_aras_db
+#   DB_USER=aras
+#   DB_PASSWORD=aras_dev_password
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: aras-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: u518593226_aras_db
+      MYSQL_USER: aras
+      MYSQL_PASSWORD: aras_dev_password
+      MYSQL_ROOT_PASSWORD: aras_root_dev
+      TZ: Africa/Douala
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/database.sql:/docker-entrypoint-initdb.d/01_database.sql:ro
+      - ./backend/migrations/001_candidatures_adhesion.sql:/docker-entrypoint-initdb.d/02_candidatures.sql:ro
+      - ./backend/migrations/002_seed_activites_projets.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
+      - ./backend/migrations/003_activites_en_avant.sql:/docker-entrypoint-initdb.d/04_en_avant.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-paras_root_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: aras-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:
