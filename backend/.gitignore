@@ -79,5 +79,7 @@ credentials.json
 
 nul
 project.txt
+*.zip
+database.sql
 
 migrations/
